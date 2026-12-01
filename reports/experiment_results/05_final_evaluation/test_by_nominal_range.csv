@@ -1,0 +1,15 @@
+escenario,modelo,grupo,n,media_objetivo,MAE,RMSE,R2
+A_alerta_temprana,lineal_distancia_nominal,dentro_de_rango,106886,4.1968,0.2645,0.3289,0.0811
+A_alerta_temprana,lineal_distancia_nominal,fuera_de_rango,44614,3.9801,0.2731,0.3405,0.1119
+A_alerta_temprana,random_forest,dentro_de_rango,106886,4.1968,0.2634,0.3275,0.0889
+A_alerta_temprana,random_forest,fuera_de_rango,44614,3.9801,0.2697,0.3368,0.131
+B_prediccion_intermedia,lineal_distancia_nominal,dentro_de_rango,80281,4.2489,0.2408,0.2996,0.1559
+B_prediccion_intermedia,lineal_distancia_nominal,fuera_de_rango,71219,4.0024,0.251,0.313,0.2302
+B_prediccion_intermedia,random_forest,dentro_de_rango,80281,4.2489,0.2393,0.2973,0.1688
+B_prediccion_intermedia,random_forest,fuera_de_rango,71219,4.0024,0.2469,0.3087,0.2513
+B_prediccion_intermedia,xgboost,dentro_de_rango,80281,4.2489,0.2386,0.2966,0.1723
+B_prediccion_intermedia,xgboost,fuera_de_rango,71219,4.0024,0.2455,0.3066,0.2614
+C_evaluacion_final,random_forest,dentro_de_rango,60359,4.3412,0.16,0.1989,0.4809
+C_evaluacion_final,random_forest,fuera_de_rango,91141,3.9951,0.175,0.2194,0.5991
+C_evaluacion_final,xgboost,dentro_de_rango,60359,4.3412,0.1537,0.1917,0.5176
+C_evaluacion_final,xgboost,fuera_de_rango,91141,3.9951,0.1587,0.1986,0.6715

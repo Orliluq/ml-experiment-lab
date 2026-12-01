@@ -1,0 +1,8 @@
+escenario,modelo,hiperparametros
+A_alerta_temprana,lineal_distancia_nominal,—
+A_alerta_temprana,random_forest,min_samples_leaf=200
+B_prediccion_intermedia,lineal_distancia_nominal,—
+B_prediccion_intermedia,random_forest,min_samples_leaf=50
+B_prediccion_intermedia,xgboost,"max_depth=4, n_estimators=339"
+C_evaluacion_final,random_forest,min_samples_leaf=50
+C_evaluacion_final,xgboost,"max_depth=4, n_estimators=683"

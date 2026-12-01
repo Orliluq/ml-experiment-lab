@@ -1,0 +1,5 @@
+escenario,contraste,RMSE_diff,IC95_bajo,IC95_alto,mejora_relativa_pct,significativo
+A_alerta_temprana,random_forest − lineal_distancia_nominal,-0.00209,-0.0023,-0.00187,0.62746,True
+B_prediccion_intermedia,random_forest − lineal_distancia_nominal,-0.00326,-0.00353,-0.00294,1.06644,True
+B_prediccion_intermedia,xgboost − random_forest,-0.00133,-0.00148,-0.00117,0.44099,True
+C_evaluacion_final,xgboost − random_forest,-0.01558,-0.01593,-0.01519,7.3671,True
