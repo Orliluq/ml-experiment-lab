@@ -1,0 +1,4 @@
+escenario,RMSE_xgb_menos_rf,IC95_bajo,IC95_alto,mejora_relativa_pct,xgboost_significativo
+A_alerta_temprana,-0.0002,-0.0003,-0.0001,0.0607,True
+B_prediccion_intermedia,-0.00143,-0.00168,-0.00122,0.47046,True
+C_evaluacion_final,-0.01564,-0.01625,-0.01506,7.34184,True

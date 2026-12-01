@@ -28,3 +28,9 @@ def split_fingerprint(labels: np.ndarray, name: str) -> str:
     """SHA-256 of the sorted row indices of one split, to check later notebooks reuse it."""
     idx = np.flatnonzero(labels == name).astype(np.int64)
     return hashlib.sha256(idx.tobytes()).hexdigest()
+
+
+def fixed_subsample(labels: np.ndarray, name: str, n: int, seed: int = 42) -> np.ndarray:
+    """Sorted, reproducible subset of the row indices of one split."""
+    idx = np.flatnonzero(labels == name)
+    return np.sort(np.random.default_rng(seed).choice(idx, n, replace=False))
