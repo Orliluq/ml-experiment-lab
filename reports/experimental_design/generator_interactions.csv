@@ -1,0 +1,10 @@
+criterio,interaccion,observable_desde
+appearance,hum_stage1 × temp_stage3,C_evaluacion_final
+shape,hum_stage1 × time_stage3,nunca (incluye constante)
+crust_color,temp_stage2 × temp_stage3,C_evaluacion_final
+crumb_color,temp_stage3 × time_stage3,nunca (incluye constante)
+crumb_texture,hum_stage3 × time_stage3,nunca (incluye constante)
+porosity,hum_stage1 × hum_stage3,C_evaluacion_final
+aroma,temp_stage2 × time_stage3,nunca (incluye constante)
+taste,temp_stage1 × temp_stage2 × temp_stage3,C_evaluacion_final
+crust_thickness,temp_stage3 × hum_stage3,C_evaluacion_final

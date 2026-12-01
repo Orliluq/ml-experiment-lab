@@ -1,0 +1,4 @@
+escenario,n_variables,base_MAE,base_RMSE,base_R2,techo_MAE,techo_RMSE,techo_R2,techo_R2_relativo_a_C
+A_alerta_temprana,3,0.2929,0.3642,-0.0,0.2671,0.3326,0.1663,0.2342
+B_prediccion_intermedia,5,0.2929,0.3642,-0.0,0.2422,0.3019,0.3129,0.4408
+C_evaluacion_final,7,0.2929,0.3642,-0.0,0.157,0.1962,0.7098,1.0

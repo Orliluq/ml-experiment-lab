@@ -1,0 +1,4 @@
+escenario,momento,fin_nominal_min,fin_max_observado_min,n_variables,variables
+A_alerta_temprana,after_stage1,3.0,3.35,3,"time_stage1, temp_stage1, hum_stage1"
+B_prediccion_intermedia,after_stage2,6.0,6.35,5,"time_stage1, temp_stage1, hum_stage1, temp_stage2, hum_stage2"
+C_evaluacion_final,end_of_cycle,39.0,39.35,7,"time_stage1, temp_stage1, hum_stage1, temp_stage2, hum_stage2, temp_stage3, hum_stage3"

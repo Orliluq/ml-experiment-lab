@@ -1,0 +1,90 @@
+{
+  "dataset_sha256": "9cb8e5c711970c0714ff9190d42bd8009f33a7cc1ab737892444d1c022f00d37",
+  "target": "integral_quality_score",
+  "task": "regression",
+  "deviation_threshold": null,
+  "scenarios": {
+    "A_alerta_temprana": {
+      "moment": "after_stage1",
+      "features": [
+        "time_stage1",
+        "temp_stage1",
+        "hum_stage1"
+      ]
+    },
+    "B_prediccion_intermedia": {
+      "moment": "after_stage2",
+      "features": [
+        "time_stage1",
+        "temp_stage1",
+        "hum_stage1",
+        "temp_stage2",
+        "hum_stage2"
+      ]
+    },
+    "C_evaluacion_final": {
+      "moment": "end_of_cycle",
+      "features": [
+        "time_stage1",
+        "temp_stage1",
+        "hum_stage1",
+        "temp_stage2",
+        "hum_stage2",
+        "temp_stage3",
+        "hum_stage3"
+      ]
+    }
+  },
+  "excluded_leakage": [
+    "appearance",
+    "shape",
+    "crust_color",
+    "crumb_color",
+    "crumb_texture",
+    "porosity",
+    "aroma",
+    "taste",
+    "crust_thickness"
+  ],
+  "excluded_constant": [
+    "time_stage2",
+    "time_stage3"
+  ],
+  "split": {
+    "method": "random",
+    "seed": 42,
+    "fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "sizes": {
+      "train": 706999,
+      "val": 151500,
+      "test": 151500
+    },
+    "sha256_indices": {
+      "train": "dec78c27e7822df4a033508818355449c714326d10506dc15e489192b35ee710",
+      "val": "5eb961bc19c6f8c6d294bcd94001ad9ebe0cd622ec578715a3d249ae01ddcffb",
+      "test": "21f3e4e2744a7592ed157e53cd7923682fb0ad90f21e6109996843bb282bad57"
+    }
+  },
+  "metrics": [
+    "MAE",
+    "RMSE",
+    "R2"
+  ],
+  "baseline": "train mean",
+  "theoretical_ceiling": {
+    "source": "src/features/generator_truth.py",
+    "eval_rows": 20000,
+    "mc_draws": 256,
+    "split": "val",
+    "R2": {
+      "A_alerta_temprana": 0.1663,
+      "B_prediccion_intermedia": 0.3129,
+      "C_evaluacion_final": 0.7098
+    }
+  },
+  "data_nature": "synthetic — methodology benchmark, not evidence for a real oven"
+}

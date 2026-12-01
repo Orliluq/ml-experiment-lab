@@ -1,0 +1,8 @@
+variable,etapa,pearson_crudo,spearman_crudo,mutual_info,pearson_distancia_nominal
+temp_stage3,3,0.0002,-0.0041,0.1747,-0.5194
+temp_stage2,2,-0.0003,-0.0014,0.0701,-0.3411
+hum_stage1,1,-0.0018,0.0026,0.0697,-0.342
+hum_stage3,3,0.0005,-0.0009,0.0588,-0.3089
+temp_stage1,1,0.0001,0.0032,0.0152,-0.1706
+time_stage1,1,-0.0014,0.0019,0.0087,-0.1116
+hum_stage2,2,0.0006,-0.0025,0.003,-0.1169

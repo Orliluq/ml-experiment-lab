@@ -7,6 +7,7 @@
 - **Fin de etapa variable.** La etapa 1 puede durar hasta ≈ 3,35 min, así que los momentos de predicción son eventos de fin de etapa, no minutos fijos.
 - **Variables muertas.** `time_stage2` y `time_stage3` son constantes; el término `H1 × t3` del generador no aporta variación.
 - **Forma funcional impuesta.** La U invertida alrededor del punto medio nominal es un supuesto del generador.
+- **Techo conocido.** El techo teórico por escenario (R² ≈ 0,17 / 0,31 / 0,71) existe porque se conoce la fórmula del generador. En un horno real no existe y no es evidencia de desempeño real.
 - **Fuga.** Los 9 criterios de calidad definen el objetivo y no pueden usarse como entradas.
 
 ## USDA
