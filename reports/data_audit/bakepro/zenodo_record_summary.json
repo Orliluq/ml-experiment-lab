@@ -1,0 +1,17 @@
+{
+  "record_id": "22826528",
+  "doi": "10.5281/zenodo.22826528",
+  "title": "\"ACS-Bakery: Intelligent Control Models for Bread Baking Based on Regression Analysis\"",
+  "publication_date": "2026-09-18",
+  "creators": [
+    "issabekova, lyazzat"
+  ],
+  "license": "cc-by-4.0",
+  "files": [
+    {
+      "key": "BAKE_PRO.zip",
+      "size": 388118,
+      "checksum": "md5:c3e54ea7756f4e8aecfe5a5f355ff308"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+path,exists,sha256_ok
+README.md,True,True
+code/BAKE_PRO_Digital_Twin.py,True,True
+code/bakery_control_system.py,True,True
+code/compare_algorithms_table6.py,True,True
+code/generate_quality_dataset.py,True,True
+code/stage_B1_N100_benchmark.py,True,True
+code/stage_B3_N100_supervisory.py,True,True
+data/control_dataset_21600.csv,True,True
+models/mlp_control_model.joblib,True,True
+models/mlp_control_scaler.joblib,True,True
+requirements.txt,True,True
+results/table5_B3/table5_B3_experiment_info.txt,True,True
+results/table5_B3/table5_B3_raw_N100.csv,True,True
+results/table5_B3/table5_B3_scenarios_N100.csv,True,True
+results/table5_B3/table5_B3_summary_N100.csv,True,True
+results/table6/table6_reference_metrics.csv,True,True

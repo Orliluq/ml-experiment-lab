@@ -1,0 +1,36 @@
+{
+  "source_doi": "10.5281/zenodo.22826528",
+  "package_sha256": "91ae836e94dc65a23eec166644f146b265541f8032a8139bb9d16a30737577f0",
+  "quality_dataset_sha256": "9cb8e5c711970c0714ff9190d42bd8009f33a7cc1ab737892444d1c022f00d37",
+  "rows": 1009999,
+  "columns": 19,
+  "duplicates": 0,
+  "missing_values": 0,
+  "constant_columns": [
+    "time_stage2",
+    "time_stage3"
+  ],
+  "candidate_features": [
+    "time_stage1",
+    "temp_stage1",
+    "hum_stage1",
+    "temp_stage2",
+    "hum_stage2",
+    "temp_stage3",
+    "hum_stage3"
+  ],
+  "leakage_columns": [
+    "appearance",
+    "shape",
+    "crust_color",
+    "crumb_color",
+    "crumb_texture",
+    "porosity",
+    "aroma",
+    "taste",
+    "crust_thickness"
+  ],
+  "target": "integral_quality_score",
+  "data_nature": "synthetic (generator seed=42)",
+  "training_viability": "pending — not approved by this notebook"
+}

@@ -1,0 +1,25 @@
+# Datos: se descargan o regeneran desde los notebooks; no se redistribuyen
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip
+*.csv.gz
+quality_dataset_*.csv
+
+# Documentos privados (TP, artículos)
+*.pdf
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+mlruns/
+
+# Credenciales
+.env
+*.pem
+.aws/

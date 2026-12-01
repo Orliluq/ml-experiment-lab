@@ -1,0 +1,21 @@
+# Limitaciones
+
+## BAKE-PRO
+- **Datos simulados.** Las métricas de cualquier modelo miden cuánto se reconstruye la fórmula del generador, no el desempeño en un horno real.
+- **Sin estructura de dependencia.** No hay lotes, turnos ni orden temporal. Una partición aleatoria es la única posible, y no estima la deriva ni la generalización entre lotes.
+- **Agregación por etapa.** Hay un valor por etapa, no series temporales, así que no hay telemetría intra-etapa para la detección temprana.
+- **Variables muertas.** `time_stage2` y `time_stage3` son constantes; el término `H1 × t3` del generador no aporta variación.
+- **Forma funcional impuesta.** La U invertida alrededor del punto medio nominal es un supuesto del generador.
+- **Fuga.** Los 9 criterios de calidad definen el objetivo y no pueden usarse como entradas.
+
+## USDA
+- **Sin correspondencia imagen↔etiqueta** en los archivos publicados (82 archivos con 8 nombres distintos y sin carpetas).
+- **Muestra mínima:** 2–5 imágenes por clase; 5 pares de imágenes idénticas.
+- **Post-horneado:** no sirve para anticipar el resultado del ciclo.
+- **Porosidad** derivada por umbralización en MATLAB, no medida físicamente; no es monótona con la puntuación del experto.
+
+## Integración
+- **No hay identificador común** entre BAKE-PRO y USDA, por eso no se fusionan.
+
+## Alcance operativo
+- El sistema genera predicciones y alertas para el operador. **No controla el horno** ni envía órdenes a actuadores, PLC o SCADA.

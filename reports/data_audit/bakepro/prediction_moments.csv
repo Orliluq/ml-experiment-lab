@@ -1,0 +1,5 @@
+momento,minuto,variables_disponibles
+before_oven,0.0,(ninguna)
+after_stage1,3.0,"time_stage1, temp_stage1, hum_stage1"
+after_stage2,6.0,"time_stage1, temp_stage1, hum_stage1, temp_stage2, hum_stage2"
+end_of_cycle,39.0,"time_stage1, temp_stage1, hum_stage1, temp_stage2, hum_stage2, temp_stage3, hum_stage3"

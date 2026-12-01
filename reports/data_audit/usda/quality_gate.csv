@@ -1,0 +1,6 @@
+pregunta,evidencia,estado
+¿Tenemos señales del proceso?,"solo imágenes, etiquetas y porosidad; sin temperatura, tiempo, humedad ni lote",No
+¿Tenemos una medida de calidad?,82 etiquetas de experto (miga/color) + porosidad calculada en 45 imágenes,"Sí (visual, post-horneado)"
+¿Podemos relacionarlas?,sin identificador de ciclo/lote; ni siquiera imagen↔etiqueta en los archivos publicados,No
+¿Podemos anticipar el resultado?,la imagen existe solo después de hornear y cortar,No (inspección posterior)
+¿Podemos evaluar correctamente?,5 imágenes por clase (2 en 'dark tan'),No con esta submuestra
