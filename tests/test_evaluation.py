@@ -78,3 +78,8 @@ def test_nominal_distance_is_zero_at_midpoint_and_one_at_edge():
     assert d["dist_hum_stage3"].tolist() == [0.0, 1.0, 1.0]
     with pytest.raises(ValueError):
         process_features.nominal_distance(pd.DataFrame({"time_stage2": [3.0]}), ["time_stage2"])
+
+
+def test_out_of_spec_flags_any_variable_outside_nominal_range():
+    frame = pd.DataFrame({"temp_stage1": [115.0, 121.0, 115.0], "hum_stage3": [15.0, 15.0, 16.0]})
+    assert process_features.out_of_spec(frame, ["temp_stage1", "hum_stage3"]).tolist() == [False, True, False]

@@ -33,8 +33,15 @@ def random_forest(min_samples_leaf: int, seed: int, n_estimators: int = 200, max
     )
 
 
-def xgboost_regressor(max_depth: int, seed: int, learning_rate: float = 0.05, n_estimators: int = 2000, n_jobs: int = -1):
-    """Gradient boosting; ``n_estimators`` is an upper bound cut by early stopping."""
+def xgboost_regressor(
+    max_depth: int,
+    seed: int,
+    learning_rate: float = 0.05,
+    n_estimators: int = 2000,
+    n_jobs: int = -1,
+    early_stopping_rounds: int | None = 50,
+):
+    """Gradient boosting; with early stopping, ``n_estimators`` is an upper bound (pass ``None`` to fix it)."""
     from xgboost import XGBRegressor
 
     return XGBRegressor(
@@ -42,7 +49,12 @@ def xgboost_regressor(max_depth: int, seed: int, learning_rate: float = 0.05, n_
         learning_rate=learning_rate,
         max_depth=max_depth,
         tree_method="hist",
-        early_stopping_rounds=50,
+        early_stopping_rounds=early_stopping_rounds,
         n_jobs=n_jobs,
         random_state=seed,
     )
+
+
+def parse_hyperparameters(text: str) -> dict[str, int]:
+    """``"max_depth=4, n_estimators=211"`` -> ``{"max_depth": 4, "n_estimators": 211}``."""
+    return {k.strip(): int(v) for k, v in (item.split("=") for item in text.split(",") if item.strip())}

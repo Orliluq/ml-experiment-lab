@@ -1,0 +1,16 @@
+escenario,modelo,semilla,MAE,RMSE,R2
+A_alerta_temprana,random_forest,42,0.26526,0.3303,0.169
+A_alerta_temprana,random_forest,43,0.26526,0.33029,0.16902
+A_alerta_temprana,random_forest,44,0.26527,0.33029,0.16901
+B_prediccion_intermedia,random_forest,42,0.24284,0.30268,0.30216
+B_prediccion_intermedia,random_forest,43,0.24283,0.30267,0.30221
+B_prediccion_intermedia,random_forest,44,0.2428,0.30264,0.30234
+B_prediccion_intermedia,xgboost,42,0.24185,0.30134,0.3083
+B_prediccion_intermedia,xgboost,43,0.24185,0.30134,0.3083
+B_prediccion_intermedia,xgboost,44,0.24185,0.30134,0.3083
+C_evaluacion_final,random_forest,42,0.16901,0.21146,0.6594
+C_evaluacion_final,random_forest,43,0.169,0.21143,0.65948
+C_evaluacion_final,random_forest,44,0.16899,0.21145,0.65943
+C_evaluacion_final,xgboost,42,0.15673,0.19588,0.70774
+C_evaluacion_final,xgboost,43,0.15673,0.19588,0.70774
+C_evaluacion_final,xgboost,44,0.15673,0.19588,0.70774

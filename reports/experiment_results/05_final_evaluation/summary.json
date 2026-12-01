@@ -1,0 +1,106 @@
+{
+  "data_nature": "synthetic — methodology benchmark, not evidence for a real oven",
+  "evaluated_on": "test, once, frozen NB04 configurations",
+  "best_by_validation": {
+    "A_alerta_temprana": "random_forest",
+    "B_prediccion_intermedia": "xgboost",
+    "C_evaluacion_final": "xgboost"
+  },
+  "test_metrics": {
+    "A_alerta_temprana": {
+      "media_train": {
+        "MAE": 0.2913,
+        "RMSE": 0.3623,
+        "R2": -0.0
+      },
+      "lineal_distancia_nominal": {
+        "MAE": 0.267,
+        "RMSE": 0.3324,
+        "R2": 0.1585
+      },
+      "random_forest": {
+        "MAE": 0.2653,
+        "RMSE": 0.3303,
+        "R2": 0.169
+      }
+    },
+    "B_prediccion_intermedia": {
+      "media_train": {
+        "MAE": 0.2913,
+        "RMSE": 0.3623,
+        "R2": -0.0
+      },
+      "lineal_distancia_nominal": {
+        "MAE": 0.2456,
+        "RMSE": 0.3059,
+        "R2": 0.287
+      },
+      "random_forest": {
+        "MAE": 0.2428,
+        "RMSE": 0.3027,
+        "R2": 0.3022
+      },
+      "xgboost": {
+        "MAE": 0.2418,
+        "RMSE": 0.3013,
+        "R2": 0.3083
+      }
+    },
+    "C_evaluacion_final": {
+      "media_train": {
+        "MAE": 0.2913,
+        "RMSE": 0.3623,
+        "R2": -0.0
+      },
+      "random_forest": {
+        "MAE": 0.169,
+        "RMSE": 0.2115,
+        "R2": 0.6594
+      },
+      "xgboost": {
+        "MAE": 0.1567,
+        "RMSE": 0.1959,
+        "R2": 0.7077
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "escenario": "A_alerta_temprana",
+      "contraste": "random_forest − lineal_distancia_nominal",
+      "RMSE_diff": -0.00209,
+      "IC95_bajo": -0.0023,
+      "IC95_alto": -0.00187,
+      "mejora_relativa_pct": 0.62746,
+      "significativo": true
+    },
+    {
+      "escenario": "B_prediccion_intermedia",
+      "contraste": "random_forest − lineal_distancia_nominal",
+      "RMSE_diff": -0.00326,
+      "IC95_bajo": -0.00353,
+      "IC95_alto": -0.00294,
+      "mejora_relativa_pct": 1.06644,
+      "significativo": true
+    },
+    {
+      "escenario": "B_prediccion_intermedia",
+      "contraste": "xgboost − random_forest",
+      "RMSE_diff": -0.00133,
+      "IC95_bajo": -0.00148,
+      "IC95_alto": -0.00117,
+      "mejora_relativa_pct": 0.44099,
+      "significativo": true
+    },
+    {
+      "escenario": "C_evaluacion_final",
+      "contraste": "xgboost − random_forest",
+      "RMSE_diff": -0.01558,
+      "IC95_bajo": -0.01593,
+      "IC95_alto": -0.01519,
+      "mejora_relativa_pct": 7.3671,
+      "significativo": true
+    }
+  ],
+  "lower_tail_p10_train": 3.6481107681178107
+}

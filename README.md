@@ -15,13 +15,13 @@ Reglas del proyecto:
 | [BAKE-PRO / ACS-Bakery](https://doi.org/10.5281/zenodo.22826528) | **Simulada** (generador, seed 42) | Solo como banco de pruebas metodológico; no se aprueba entrenar un modelo de producción |
 | [USDA — imágenes de pan](https://doi.org/10.15482/USDA.ADC/29251832.v1) | **Experimental**, post-horneado | **Fuente secundaria no utilizable por ahora:** las etiquetas no pueden asignarse a los archivos publicados. Se conservan los hallazgos y no se inventan correspondencias |
 
-Detalle: [Notebook 01](notebooks/01_bakepro_data_audit.ipynb), [Notebook 02](notebooks/02_usda_image_quality_audit.ipynb), [Notebook 03](notebooks/03_prediction_time_feasibility.ipynb), [Notebook 04](notebooks/04_model_comparison.ipynb), [`reports/data_audit/`](reports/data_audit/), [limitaciones](docs/limitations.md).
+Detalle: [Notebook 01](notebooks/01_bakepro_data_audit.ipynb), [Notebook 02](notebooks/02_usda_image_quality_audit.ipynb), [Notebook 03](notebooks/03_prediction_time_feasibility.ipynb), [Notebook 04](notebooks/04_model_comparison.ipynb), [Notebook 05](notebooks/05_final_evaluation.ipynb), [`reports/data_audit/`](reports/data_audit/), [limitaciones](docs/limitations.md).
 
 ## Estructura
 
 ```text
 data/            datos descargados o regenerados (no versionados); ver data/README.md
-notebooks/       01 auditoría BAKE-PRO · 02 auditoría USDA · 03 factibilidad y diseño experimental · 04 comparación de modelos · 05–06 (pendientes)
+notebooks/       01 auditoría BAKE-PRO · 02 auditoría USDA · 03 factibilidad y diseño experimental · 04 comparación de modelos · 05 evaluación final en test · 06 (pendiente)
 src/data/        descarga, verificación, roles de variables y control de fuga
 src/features/    proceso generador conocido de BAKE-PRO (techo teórico)
 src/evaluation/  particiones reproducibles y métricas
@@ -41,6 +41,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/01_bakepro_data_au
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_usda_image_quality_audit.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_prediction_time_feasibility.ipynb  # requiere el CSV del 01
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/04_model_comparison.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/05_final_evaluation.ipynb
 ```
 
 En Colab, el notebook clona este repositorio para importar `src/`. Si Zenodo responde con HTTP 403, descarga `BAKE_PRO.zip` a mano y define `BAKEPRO_ZIP=/ruta/BAKE_PRO.zip` (o `LOCAL_ARCHIVE` en el notebook). El Notebook 01 regenera un CSV de ~305 MB en `data/processed/`.

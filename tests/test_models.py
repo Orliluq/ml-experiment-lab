@@ -34,3 +34,26 @@ def test_paired_bootstrap_detects_better_model():
     good, bad = y + rng.normal(0, 0.1, 2000), y + rng.normal(0, 0.5, 2000)
     res = metrics.paired_bootstrap_rmse_diff(y, good, bad, n_boot=200)
     assert res["diff"] < 0 and res["ci_high"] < 0
+
+
+def test_bootstrap_metric_ci_contains_point_estimate():
+    rng = np.random.default_rng(0)
+    y = rng.normal(size=3000)
+    pred = y + rng.normal(0, 0.3, 3000)
+    ci = metrics.bootstrap_metric_ci(y, pred, n_boot=200)
+    point = metrics.regression_metrics(y, pred)
+    for name in ("MAE", "RMSE", "R2"):
+        assert ci[name][0] <= point[name] <= ci[name][1]
+
+
+def test_lowest_fraction_overlap_bounds():
+    y = np.arange(100.0)
+    assert metrics.lowest_fraction_overlap(y, y) == 1.0
+    assert metrics.lowest_fraction_overlap(y, -y) == 0.0
+
+
+def test_parse_hyperparameters_and_fixed_xgboost():
+    assert candidates.parse_hyperparameters("max_depth=4, n_estimators=211") == {"max_depth": 4, "n_estimators": 211}
+    X, y = _cycles()
+    model = candidates.xgboost_regressor(max_depth=3, seed=0, n_estimators=30, n_jobs=1, early_stopping_rounds=None).fit(X, y)
+    assert model.get_booster().num_boosted_rounds() == 30

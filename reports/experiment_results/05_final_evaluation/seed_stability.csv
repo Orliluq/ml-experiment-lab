@@ -1,0 +1,6 @@
+escenario,modelo,RMSE_media,RMSE_desv,R2_media,R2_desv
+A_alerta_temprana,random_forest,0.33029,0.0,0.16901,1e-05
+B_prediccion_intermedia,random_forest,0.30266,2e-05,0.30224,9e-05
+B_prediccion_intermedia,xgboost,0.30134,0.0,0.3083,0.0
+C_evaluacion_final,random_forest,0.21145,1e-05,0.65944,4e-05
+C_evaluacion_final,xgboost,0.19588,0.0,0.70774,0.0

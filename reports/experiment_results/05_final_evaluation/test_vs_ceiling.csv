@@ -1,0 +1,8 @@
+escenario,modelo,R2,R2_techo,fraccion_del_techo,brecha_RMSE
+A_alerta_temprana,lineal_distancia_nominal,0.1614,0.1711,0.9432,0.0019
+A_alerta_temprana,random_forest,0.1747,0.1711,1.021,-0.0007
+B_prediccion_intermedia,lineal_distancia_nominal,0.2876,0.3075,0.9351,0.0043
+B_prediccion_intermedia,random_forest,0.3052,0.3075,0.9926,0.0005
+B_prediccion_intermedia,xgboost,0.3096,0.3075,1.007,-0.0005
+C_evaluacion_final,random_forest,0.6601,0.7037,0.938,0.014
+C_evaluacion_final,xgboost,0.7042,0.7037,1.0007,-0.0002
