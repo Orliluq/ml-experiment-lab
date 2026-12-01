@@ -3,7 +3,7 @@
 > Estado: **propuesta**. Nada de esto se implementa antes de aprobar la puerta de calidad de los datos.
 
 ```text
-Colab (Notebooks 01–06) ──► MLflow (experimentos)
+Colab (Notebooks 01–07) ──► MLflow (experimentos, Notebook 07)
         │
         ▼
 Amazon S3 (datos versionados, artefactos)
