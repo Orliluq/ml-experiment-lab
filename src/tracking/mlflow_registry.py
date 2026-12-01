@@ -54,13 +54,20 @@ def file_sha256(path: Path) -> str:
 
 
 def last_commit(repo_root: Path, path: str = ".") -> str:
-    """Last commit touching ``path`` (``"unknown"`` outside a git checkout)."""
+    """Last commit touching ``path``; ``+shallow``/``+dirty`` flag an imprecise or modified lineage."""
     try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%H", "--", path],
-            cwd=repo_root, capture_output=True, text=True, check=True,
-        ).stdout.strip()
-        return out or "unknown"
+        def git(*args: str) -> str:
+            return subprocess.run(["git", *args], cwd=repo_root, capture_output=True,
+                                  text=True, check=True).stdout.strip()
+
+        out = git("log", "-1", "--format=%H", "--", path)
+        if not out:
+            return "unknown"
+        if git("rev-parse", "--is-shallow-repository") == "true":
+            out += "+shallow"
+        if git("status", "--porcelain", "--", path):
+            out += "+dirty"
+        return out
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
 
@@ -78,7 +85,7 @@ def _model_params(scenario: str, model: str, hyperparameters, features: list[str
         "modelo": model,
         "hiperparametros": hp,
         "n_variables": str(len(features)),
-        "variables": ",".join(features),
+        "variables": ",".join(features) or "—",
     }
     if hp != "—":
         params.update({k: str(v) for k, v in candidates.parse_hyperparameters(hp).items()})
@@ -123,7 +130,7 @@ def _parent(notebook: str, experiment: str, report_dir: Path, protocol_path: Pat
 
 def nb04_runs(reports: Path, protocol: dict, base: dict) -> list[RunSpec]:
     d = reports / REPORT_DIRS["04"]
-    summary = json.loads((d / "summary.json").read_text())
+    summary = json.loads((d / "summary.json").read_text(encoding="utf-8"))
     chosen = summary["chosen_hyperparameters"]
     tail = pd.read_csv(d / "lower_tail_error_val.csv")
     ceiling = protocol["theoretical_ceiling"]["R2"]
@@ -157,7 +164,7 @@ def nb04_runs(reports: Path, protocol: dict, base: dict) -> list[RunSpec]:
 
 def nb05_runs(reports: Path, protocol: dict, base: dict) -> list[RunSpec]:
     d = reports / REPORT_DIRS["05"]
-    summary = json.loads((d / "summary.json").read_text())
+    summary = json.loads((d / "summary.json").read_text(encoding="utf-8"))
     frozen = pd.read_csv(d / "frozen_configurations.csv")
     extra = {
         "lower_tail_test.csv": {"MAE_cola": "test_MAE_cola_inferior", "sesgo_cola": "test_sesgo_cola_inferior",
@@ -196,7 +203,7 @@ def nb05_runs(reports: Path, protocol: dict, base: dict) -> list[RunSpec]:
 
 def nb06_runs(reports: Path, protocol: dict, base: dict) -> list[RunSpec]:
     d = reports / REPORT_DIRS["06"]
-    summary = json.loads((d / "summary.json").read_text())
+    summary = json.loads((d / "summary.json").read_text(encoding="utf-8"))
     frozen = pd.read_csv(reports / REPORT_DIRS["05"] / "frozen_configurations.csv")
     importance = pd.read_csv(d / "global_importance.csv")
     decomp = pd.read_csv(d / "error_decomposition_by_decile.csv").query("decil == 'D1'")
@@ -250,7 +257,7 @@ def nb06_runs(reports: Path, protocol: dict, base: dict) -> list[RunSpec]:
 
 def collect_runs(repo_root: Path) -> list[RunSpec]:
     reports = Path(repo_root) / "reports"
-    protocol = json.loads((reports / PROTOCOL).read_text())
+    protocol = json.loads((reports / PROTOCOL).read_text(encoding="utf-8"))
     code_commit = last_commit(repo_root)
     builders = {"04": nb04_runs, "05": nb05_runs, "06": nb06_runs}
     runs = []
@@ -267,19 +274,24 @@ def default_tracking_uri(repo_root: Path) -> str:
     return f"sqlite:///{(Path(repo_root) / 'mlruns' / 'mlflow.db').resolve()}"
 
 
-def log_runs(runs: list[RunSpec], tracking_uri: str, artifact_root: Path, replace: bool = True) -> pd.DataFrame:
-    """Log ``runs``; with ``replace`` earlier runs from this module are deleted first (idempotent)."""
+def log_runs(runs: list[RunSpec], tracking_uri: str, artifact_root: Path | None = None, replace: bool = True) -> pd.DataFrame:
+    """Log ``runs``; with ``replace`` earlier runs from this module are deleted first (idempotent).
+
+    ``artifact_root`` only applies to new experiments; ``None`` keeps the server's default store.
+    """
     import mlflow
     from mlflow.tracking import MlflowClient
 
-    Path(artifact_root).mkdir(parents=True, exist_ok=True)
+    location = Path(artifact_root) if artifact_root is not None else None
+    if location is not None:
+        location.mkdir(parents=True, exist_ok=True)
     mlflow.set_tracking_uri(tracking_uri)
     client = MlflowClient()
     logged = []
     for name in dict.fromkeys(r.experiment for r in runs):
         exp = client.get_experiment_by_name(name)
         exp_id = exp.experiment_id if exp else client.create_experiment(
-            name, artifact_location=(Path(artifact_root) / name.replace("/", "__")).resolve().as_uri(),
+            name, artifact_location=location and (location / name.replace("/", "__")).resolve().as_uri(),
             tags={"data_nature": DATA_NATURE})
         if replace:
             for old in client.search_runs([exp_id], f"tags.logged_by = '{LOGGED_BY}'", max_results=50_000):
