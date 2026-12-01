@@ -2,5 +2,5 @@ pregunta,evidencia,estado
 ¿Tenemos señales del proceso?,9 variables por etapa; 7 no constantes,Sí (simuladas)
 ¿Tenemos una medida de calidad?,integral_quality_score = media de 9 criterios sintéticos,Sí (sintética)
 ¿Podemos relacionarlas?,proceso y calidad en la misma fila (mismo ciclo simulado); sin ID explícito,"Sí, por construcción"
-¿Podemos anticipar el resultado?,etapas 1–2 disponibles a los min 3 y 6; etapa 3 solo al final,Por evaluar en Notebook 03
+¿Podemos anticipar el resultado?,etapas 1–2 disponibles al terminar cada etapa (nominal min 3 y 6); etapa 3 solo al final,Por evaluar en Notebook 03
 ¿Podemos evaluar correctamente?,"filas i.i.d., sin lotes ni tiempo; fuga controlada excluyendo 9 criterios",Parcial: solo validez interna

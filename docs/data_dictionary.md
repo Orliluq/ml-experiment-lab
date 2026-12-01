@@ -6,17 +6,19 @@ Unidad de análisis: **una fila = un ciclo de horneado simulado**, con un valor 
 
 | Columna | Unidad | Rango nominal | Disponible desde | Rol |
 |---|---|---|---|---|
-| `time_stage1` | min | 2–3 | min 3 (fin etapa 1) | predictor |
-| `temp_stage1` | °C | 110–120 | min 3 | predictor |
-| `hum_stage1` | %RH | 70–85 | min 3 | predictor |
-| `time_stage2` | min | 3 (constante) | min 6 (fin etapa 2) | **excluida: constante** |
-| `temp_stage2` | °C | 240–250 | min 6 | predictor |
-| `hum_stage2` | %RH | 5–10 | min 6 | predictor |
-| `time_stage3` | min | 33 (constante) | min 39 (fin etapa 3) | **excluida: constante** |
-| `temp_stage3` | °C | 150–180 | min 39 | predictor |
-| `hum_stage3` | %RH | 14–16 | min 39 | predictor |
+| `time_stage1` | min | 2–3 | fin etapa 1 (nominal min 3) | predictor |
+| `temp_stage1` | °C | 110–120 | fin etapa 1 | predictor |
+| `hum_stage1` | %RH | 70–85 | fin etapa 1 | predictor |
+| `time_stage2` | min | 3 (constante) | fin etapa 2 (nominal min 6) | **excluida: constante** |
+| `temp_stage2` | °C | 240–250 | fin etapa 2 | predictor |
+| `hum_stage2` | %RH | 5–10 | fin etapa 2 | predictor |
+| `time_stage3` | min | 33 (constante) | fin etapa 3 (nominal min 39) | **excluida: constante** |
+| `temp_stage3` | °C | 150–180 | fin etapa 3 | predictor |
+| `hum_stage3` | %RH | 14–16 | fin etapa 3 | predictor |
 | `appearance`, `shape`, `crust_color`, `crumb_color`, `crumb_texture`, `porosity`, `aroma`, `taste`, `crust_thickness` | puntuación 1–5 | — | después del ciclo | **excluidas: fuga** (componen el objetivo) |
 | `integral_quality_score` | puntuación 1–5 | — | después del ciclo | **objetivo** = media de los 9 criterios |
+
+`time_stage1` puede superar su ventana (hasta ≈ 3,35 min en ≈ 3 % de los ciclos) y retrasa los finales siguientes; por eso la disponibilidad se define por fin de etapa y no por minuto fijo (`stage_end_minutes`).
 
 Los roles se calculan en código con `src/data/bakepro.py::variable_roles` y se exportan a `reports/data_audit/bakepro/variable_roles.csv`.
 

@@ -28,4 +28,4 @@ SageMaker Model Registry ──► SageMaker endpoint ──► Lambda + API Gat
 
 **Credenciales y costos:** credenciales temporales con mínimo privilegio, nunca en el repositorio, y endpoints apagados cuando no se usan.
 
-**Momentos de predicción:** se consideran tres versiones del modelo, una por momento (min 3, 6 y 39), con las variables de `src/data/bakepro.py::features_available_at`.
+**Momentos de predicción:** se consideran tres versiones del modelo, una por momento (fin de etapa 1, 2 y 3; nominal min 3, 6 y 39), con las variables de `src/data/bakepro.py::features_available_at`.

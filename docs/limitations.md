@@ -4,6 +4,7 @@
 - **Datos simulados.** Las métricas de cualquier modelo miden cuánto se reconstruye la fórmula del generador, no el desempeño en un horno real.
 - **Sin estructura de dependencia.** No hay lotes, turnos ni orden temporal. Una partición aleatoria es la única posible, y no estima la deriva ni la generalización entre lotes.
 - **Agregación por etapa.** Hay un valor por etapa, no series temporales, así que no hay telemetría intra-etapa para la detección temprana.
+- **Fin de etapa variable.** La etapa 1 puede durar hasta ≈ 3,35 min, así que los momentos de predicción son eventos de fin de etapa, no minutos fijos.
 - **Variables muertas.** `time_stage2` y `time_stage3` son constantes; el término `H1 × t3` del generador no aporta variación.
 - **Forma funcional impuesta.** La U invertida alrededor del punto medio nominal es un supuesto del generador.
 - **Fuga.** Los 9 criterios de calidad definen el objetivo y no pueden usarse como entradas.
