@@ -54,23 +54,27 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def last_commit(repo_root: Path, path: str = ".") -> str:
-    """Last commit touching ``path``; ``+shallow``/``+dirty`` flag an imprecise or modified lineage."""
-    try:
-        def git(*args: str) -> str:
-            return subprocess.run(["git", *args], cwd=repo_root, capture_output=True,
-                                  text=True, check=True).stdout.strip()
+def _git(repo_root: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=repo_root, capture_output=True,
+                          text=True, check=True).stdout.strip()
 
-        out = git("log", "-1", "--format=%H", "--", path)
-        if not out:
-            return "unknown"
-        if git("rev-parse", "--is-shallow-repository") == "true":
-            out += "+shallow"
-        if git("status", "--porcelain", "--", path):
-            out += "+dirty"
-        return out
+
+def last_commit(repo_root: Path, path: str = ".") -> str:
+    """Last commit touching ``path`` (``"unknown"`` outside a git checkout)."""
+    try:
+        return _git(repo_root, "log", "-1", "--format=%H", "--", path) or "unknown"
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
+
+
+def lineage(repo_root: Path, path: str = ".") -> str:
+    """``exact``, or ``shallow``/``dirty`` when ``last_commit`` may not describe the files on disk."""
+    try:
+        flags = [f for f, on in (("shallow", _git(repo_root, "rev-parse", "--is-shallow-repository") == "true"),
+                                 ("dirty", bool(_git(repo_root, "status", "--porcelain", "--", path)))) if on]
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+    return "+".join(flags) or "exact"
 
 
 def config_key(scenario: str, model: str, hyperparameters: str | float | None) -> str:
@@ -95,7 +99,8 @@ def _model_params(scenario: str, model: str, hyperparameters, features: list[str
     return params
 
 
-def _base_tags(protocol: dict, notebook: str, split: str, report_commit: str, code_commit: str) -> dict[str, str]:
+def _base_tags(protocol: dict, notebook: str, split: str, report_commit: str, code_commit: str,
+               repo_root: Path, report_path: str) -> dict[str, str]:
     s = protocol["split"]
     return {
         "logged_by": LOGGED_BY,
@@ -108,6 +113,8 @@ def _base_tags(protocol: dict, notebook: str, split: str, report_commit: str, co
         **{f"split_sha256_{k}": v for k, v in s["sha256_indices"].items()},
         "report_commit": report_commit,
         "code_commit": code_commit,
+        "report_lineage": lineage(repo_root, report_path),
+        "code_lineage": lineage(repo_root),
         "retrained_for_logging": "false",
     }
 
@@ -266,7 +273,8 @@ def collect_runs(repo_root: Path) -> list[RunSpec]:
     runs = []
     for nb, build in builders.items():
         base = _base_tags(protocol, f"notebooks/{nb}", "test" if nb == "05" else ("val" if nb == "04" else "test (solo explicación)"),
-                          last_commit(repo_root, f"reports/{REPORT_DIRS[nb]}"), code_commit)
+                          last_commit(repo_root, f"reports/{REPORT_DIRS[nb]}"), code_commit,
+                          repo_root, f"reports/{REPORT_DIRS[nb]}")
         if nb == "06":
             base["selection_allowed"] = "false"
         runs += build(reports, protocol, base)

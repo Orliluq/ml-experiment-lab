@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -68,3 +69,10 @@ def test_logging_round_trip_is_idempotent(runs, tmp_path):
     assert len(logged) == len(subset)
     xgb = logged[logged["tags.config_key"] == "C_evaluacion_final|xgboost|max_depth=4, n_estimators=683"]
     assert xgb["metrics.test_RMSE"].item() == pytest.approx(0.1959)
+
+
+def test_commit_tags_are_plain_git_shas(runs):
+    for r in runs:
+        for k in ("report_commit", "code_commit"):
+            assert re.fullmatch(r"[0-9a-f]{40}|unknown", r.tags[k])
+        assert r.tags["report_lineage"] in {"exact", "shallow", "dirty", "shallow+dirty", "unknown"}
