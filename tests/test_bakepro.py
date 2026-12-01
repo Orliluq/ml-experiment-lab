@@ -63,3 +63,20 @@ def test_assert_no_leakage():
     bakepro.assert_no_leakage(["temp_stage1", "hum_stage3"])
     with pytest.raises(ValueError):
         bakepro.assert_no_leakage(["temp_stage1", "porosity"])
+
+
+def test_verify_package_archive_rejects_unofficial_zip(tmp_path):
+    archive = tmp_path / "BAKE_PRO.zip"
+    archive.write_bytes(b"not the official package")
+    with pytest.raises(ValueError):
+        bakepro.verify_package_archive(archive)
+    expected = bakepro.file_sha256(archive)
+    assert bakepro.verify_package_archive(archive, expected_sha256=expected) == expected
+
+
+def test_stage_end_minutes_reports_overruns():
+    df = pd.DataFrame({"time_stage1": [2.5, 3.3], "time_stage2": [3.0, 3.0], "time_stage3": [33.0, 33.0]})
+    ends = bakepro.stage_end_minutes(df).set_index("stage")
+    assert ends.loc[1, "max_observed_end_min"] == 3.3
+    assert ends.loc[3, "max_observed_end_min"] == 39.3
+    assert ends.loc[1, "pct_cycles_after_nominal"] == 50.0

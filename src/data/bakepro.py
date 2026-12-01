@@ -21,6 +21,10 @@ QUALITY_FILENAME = "quality_dataset_1009999.csv"
 CONTROL_FILENAME = "control_dataset_21600.csv"
 GENERATOR_SCRIPT = "generate_quality_dataset.py"
 
+# Official BAKE_PRO.zip from the Zenodo record (MD5 published by Zenodo).
+PACKAGE_MD5 = "c3e54ea7756f4e8aecfe5a5f355ff308"
+PACKAGE_SHA256 = "91ae836e94dc65a23eec166644f146b265541f8032a8139bb9d16a30737577f0"
+
 TARGET = "integral_quality_score"
 
 QUALITY_COMPONENTS = [
@@ -45,16 +49,18 @@ STAGE_NOMINAL = {
     2: {"temp": (240.0, 250.0), "hum": (5.0, 10.0), "time": (3.0, 3.0)},
     3: {"temp": (150.0, 180.0), "hum": (14.0, 16.0), "time": (33.0, 33.0)},
 }
-# Absolute end of each stage in the 39-minute cycle (bakery_control_system.STAGE_TIME_WINDOWS).
+# Nominal end of each stage in the 39-minute cycle (bakery_control_system.STAGE_TIME_WINDOWS).
+# Simulated durations can exceed the nominal window, so see ``stage_end_minutes`` for observed ends.
 STAGE_END_MIN = {1: 3.0, 2: 6.0, 3: 39.0}
 
 UNITS = {"time": "min", "temp": "°C", "hum": "%RH"}
 
+# Prediction moments are stage-end events: number of completed stages.
 PREDICTION_MOMENTS = {
-    "before_oven": 0.0,
-    "after_stage1": STAGE_END_MIN[1],
-    "after_stage2": STAGE_END_MIN[2],
-    "end_of_cycle": STAGE_END_MIN[3],
+    "before_oven": 0,
+    "after_stage1": 1,
+    "after_stage2": 2,
+    "end_of_cycle": 3,
 }
 
 
@@ -85,6 +91,17 @@ def safe_extract_zip(archive: Path, dest: Path) -> list[Path]:
                     dst.write(chunk)
             extracted.append(target)
     return extracted
+
+
+def verify_package_archive(path: Path, expected_sha256: str = PACKAGE_SHA256) -> str:
+    """Refuse an archive that is not the official Zenodo package (its code is executed later)."""
+    actual = file_sha256(path)
+    if actual != expected_sha256:
+        raise ValueError(
+            f"{Path(path).name}: SHA-256 {actual} does not match the official BAKE_PRO.zip "
+            f"({expected_sha256}). Download it again from https://doi.org/{ZENODO_DOI}."
+        )
+    return actual
 
 
 def find_package_root(extract_dir: Path) -> Path:
@@ -179,7 +196,8 @@ def variable_roles(df: pd.DataFrame) -> pd.DataFrame:
                 unit=UNITS[var],
                 stage=stage,
                 nominal_range=f"{lo:g}–{hi:g}",
-                known_at_min=STAGE_END_MIN[stage],
+                available_after_stage=stage,
+                nominal_end_min=STAGE_END_MIN[stage],
                 use_as_predictor=n_unique > 1,
             )
         elif col in QUALITY_COMPONENTS:
@@ -188,7 +206,8 @@ def variable_roles(df: pd.DataFrame) -> pd.DataFrame:
                 unit="score 1–5",
                 stage=None,
                 nominal_range="1–5",
-                known_at_min=None,
+                available_after_stage=None,
+                nominal_end_min=None,
                 use_as_predictor=False,
             )
         elif col == TARGET:
@@ -197,20 +216,36 @@ def variable_roles(df: pd.DataFrame) -> pd.DataFrame:
                 unit="score 1–5",
                 stage=None,
                 nominal_range="1–5",
-                known_at_min=None,
+                available_after_stage=None,
+                nominal_end_min=None,
                 use_as_predictor=False,
             )
         else:
-            row.update(role="unknown", unit=None, stage=None, nominal_range=None, known_at_min=None, use_as_predictor=False)
+            row.update(role="unknown", unit=None, stage=None, nominal_range=None, available_after_stage=None, nominal_end_min=None, use_as_predictor=False)
         rows.append(row)
     return pd.DataFrame(rows)
 
 
 def features_available_at(moment: str, roles: pd.DataFrame) -> list[str]:
     """Non-constant process inputs whose stage has finished at ``moment``."""
-    minute = PREDICTION_MOMENTS[moment]
+    completed = PREDICTION_MOMENTS[moment]
     usable = roles[(roles.role == "process_input") & roles.use_as_predictor]
-    return usable.loc[usable.known_at_min <= minute, "column"].tolist()
+    return usable.loc[usable.available_after_stage <= completed, "column"].tolist()
+
+
+def stage_end_minutes(df: pd.DataFrame) -> pd.DataFrame:
+    """Nominal vs. latest observed end minute of each stage (cumulative stage durations)."""
+    durations = df[[f"time_stage{s}" for s in (1, 2, 3)]].cumsum(axis=1)
+    return pd.DataFrame(
+        {
+            "stage": [1, 2, 3],
+            "nominal_end_min": [STAGE_END_MIN[s] for s in (1, 2, 3)],
+            "max_observed_end_min": durations.max().round(2).values,
+            "pct_cycles_after_nominal": [
+                round(100 * float((durations[f"time_stage{s}"] > STAGE_END_MIN[s] + 1e-9).mean()), 2) for s in (1, 2, 3)
+            ],
+        }
+    )
 
 
 def assert_no_leakage(features: list[str], target: str = TARGET) -> None:
