@@ -1,11 +1,11 @@
 ,valor
 max |objetivo − media(criterios)|,0.0
 media,4.1324
-desv. estándar,0.3636
-varianza,0.1322
+desv. estándar,0.3638
+varianza,0.1323
 mín,2.263
-p01,3.2062
-p50,4.1544
-p99,4.8506
+p01,3.2058
+p50,4.1543
+p99,4.8497
 máx,5.0
-% en 5 (recortado),0.0069
+% en 5 (recortado),0.0066
