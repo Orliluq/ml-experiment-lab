@@ -1,0 +1,8 @@
+,A · etapa 1 · random_forest,B · etapa 2 · xgboost,C · final del ciclo · xgboost,generador (7 variables)
+time_stage1,0.099,0.017,0.002,0.003
+temp_stage1,0.222,0.106,0.036,0.034
+hum_stage1,0.679,0.4,0.174,0.161
+temp_stage2,0.0,0.447,0.2,0.215
+hum_stage2,0.0,0.03,0.003,0.004
+temp_stage3,0.0,0.0,0.444,0.441
+hum_stage3,0.0,0.0,0.141,0.142

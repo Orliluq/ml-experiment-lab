@@ -1,0 +1,10 @@
+,peso_generador,disponible_desde,constante,pearson_crudo_train,pearson_distancia_train,fraccion_fuera_de_rango_train
+temp_stage1,0.0636,etapa 1,False,0.0001,-0.1706,0.1334
+hum_stage1,0.1222,etapa 1,False,-0.0018,-0.342,0.1328
+time_stage1,0.0567,etapa 1,False,-0.0014,-0.1116,0.0618
+temp_stage2,0.1242,etapa 2,False,-0.0003,-0.3411,0.1331
+hum_stage2,0.0469,etapa 2,False,0.0006,-0.1169,0.1336
+time_stage2,0.0733,etapa 2,True,,,0.0
+temp_stage3,0.1828,etapa 3,False,0.0002,-0.5194,0.1333
+hum_stage3,0.1095,etapa 3,False,0.0005,-0.3089,0.1347
+time_stage3,0.1007,etapa 3,True,,,0.0
