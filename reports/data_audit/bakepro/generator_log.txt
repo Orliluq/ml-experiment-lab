@@ -1,0 +1,60 @@
+========================================================================
+QUALITY DATASET GENERATOR
+========================================================================
+
+Initial process-data shape: (1009999, 9)
+
+Saved:
+quality_dataset_1009999.csv
+
+Final shape: (1009999, 19)
+Duplicates: 0
+Missing values: 0
+
+Descriptive statistics:
+                            mean      std       min       max
+time_stage1               2.4997   0.3271    1.6500    3.3500
+temp_stage1             115.0017   4.6520  100.0001  129.9998
+hum_stage1               77.4996   6.9705   55.0003   99.9999
+time_stage2               3.0000   0.0000    3.0000    3.0000
+temp_stage2             244.9993   4.6546  230.0002  259.9999
+hum_stage2                7.5041   2.3309    0.0002   14.9999
+time_stage3              33.0000   0.0000   33.0000   33.0000
+temp_stage3             164.9812  13.9624  120.0008  209.9989
+hum_stage3               14.9995   0.9328   12.0002   18.0000
+appearance                3.9841   0.4952    1.5302    5.0000
+shape                     4.1495   0.4507    1.9232    5.0000
+crust_color               4.0837   0.5078    1.6068    5.0000
+crumb_color               4.1923   0.4352    2.0176    5.0000
+crumb_texture             4.2398   0.4340    1.9110    5.0000
+porosity                  4.0409   0.5036    1.3225    5.0000
+aroma                     4.2380   0.4585    1.9282    5.0000
+taste                     4.1303   0.4650    1.5615    5.0000
+crust_thickness           4.1331   0.4766    1.7104    5.0000
+integral_quality_score    4.1324   0.3636    2.2630    5.0000
+
+Correlation with integral_quality_score:
+time_stage1   -0.0024
+hum_stage1    -0.0017
+temp_stage3    0.0010
+temp_stage2   -0.0006
+temp_stage1    0.0005
+hum_stage3     0.0002
+hum_stage2    -0.0002
+time_stage2       NaN
+time_stage3       NaN
+Name: integral_quality_score, dtype: float64
+
+Quality-component correlations with integral score:
+appearance         0.8416
+crumb_color        0.8183
+crust_thickness    0.8052
+crust_color        0.7861
+taste              0.7625
+crumb_texture      0.7456
+porosity           0.7453
+shape              0.7405
+aroma              0.7191
+Name: integral_quality_score, dtype: float64
+
+Generator completed successfully.

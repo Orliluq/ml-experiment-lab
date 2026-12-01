@@ -1,0 +1,20 @@
+column,dtype,n_unique,constant,role,unit,stage,nominal_range,available_after_stage,nominal_end_min,use_as_predictor
+time_stage1,float64,1009999,False,process_input,min,1.0,2–3,1.0,3.0,True
+temp_stage1,float64,1009999,False,process_input,°C,1.0,110–120,1.0,3.0,True
+hum_stage1,float64,1009999,False,process_input,%RH,1.0,70–85,1.0,3.0,True
+time_stage2,float64,1,True,process_input,min,2.0,3–3,2.0,6.0,False
+temp_stage2,float64,1009999,False,process_input,°C,2.0,240–250,2.0,6.0,True
+hum_stage2,float64,1009999,False,process_input,%RH,2.0,5–10,2.0,6.0,True
+time_stage3,float64,1,True,process_input,min,3.0,33–33,3.0,39.0,False
+temp_stage3,float64,1009999,False,process_input,°C,3.0,150–180,3.0,39.0,True
+hum_stage3,float64,1009999,False,process_input,%RH,3.0,14–16,3.0,39.0,True
+appearance,float64,996832,False,quality_component (leakage),score 1–5,,1–5,,,False
+shape,float64,983112,False,quality_component (leakage),score 1–5,,1–5,,,False
+crust_color,float64,985401,False,quality_component (leakage),score 1–5,,1–5,,,False
+crumb_color,float64,981693,False,quality_component (leakage),score 1–5,,1–5,,,False
+crumb_texture,float64,968766,False,quality_component (leakage),score 1–5,,1–5,,,False
+porosity,float64,985353,False,quality_component (leakage),score 1–5,,1–5,,,False
+aroma,float64,958833,False,quality_component (leakage),score 1–5,,1–5,,,False
+taste,float64,978692,False,quality_component (leakage),score 1–5,,1–5,,,False
+crust_thickness,float64,980107,False,quality_component (leakage),score 1–5,,1–5,,,False
+integral_quality_score,float64,1009930,False,target,score 1–5,,1–5,,,False

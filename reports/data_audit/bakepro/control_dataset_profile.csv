@@ -1,0 +1,7 @@
+,dtype,n_unique,missing,min,max
+Stage,int64,3,0,1.0,3.0
+Time,float64,21600,0,0.0009432589322608,39.999404607036126
+T,float64,353,0,80.0,280.0
+H,float64,175,0,0.0,100.0
+Heater,int64,2,0,0.0,1.0
+Humidifier,int64,2,0,0.0,1.0

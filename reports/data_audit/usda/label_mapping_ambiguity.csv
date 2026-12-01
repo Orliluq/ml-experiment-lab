@@ -1,0 +1,9 @@
+file_name,n_rows,categories,unique_label
+1.jpg,15,"['creamy', 'dark tan', 'dark yellow', 'dull', 'five', 'four', 'four.five', 'one.five', 'tan', 'three', 'three.five', 'two', 'two.five', 'very yellow', 'yellow']",False
+10.jpg,2,"['one', 'slightly yellow']",False
+2.jpg,17,"['creamy', 'dark tan', 'dark yellow', 'dull', 'five', 'four', 'four.five', 'one', 'one.five', 'slightly yellow', 'tan', 'three', 'three.five', 'two', 'two.five', 'very yellow', 'yellow']",False
+3.jpg,14,"['creamy', 'dark yellow', 'dull', 'five', 'four', 'four.five', 'one.five', 'tan', 'three', 'three.five', 'two', 'two.five', 'very yellow', 'yellow']",False
+4.jpg,16,"['creamy', 'dark yellow', 'dull', 'five', 'four', 'four.five', 'one', 'one.five', 'slightly yellow', 'tan', 'three', 'three.five', 'two', 'two.five', 'very yellow', 'yellow']",False
+5.jpg,14,"['creamy', 'dark yellow', 'dull', 'five', 'four', 'four.five', 'one.five', 'tan', 'three', 'three.five', 'two', 'two.five', 'very yellow', 'yellow']",False
+6.jpg,2,"['one', 'slightly yellow']",False
+8.jpg,2,"['one', 'slightly yellow']",False
