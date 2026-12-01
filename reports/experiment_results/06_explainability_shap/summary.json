@@ -1,0 +1,131 @@
+{
+  "data_nature": "synthetic — methodology benchmark, not a validated system for real-oven quality control",
+  "explains": "model predictions (SHAP), not generator weights; importance is not causality",
+  "explained_rows": {
+    "split": "test",
+    "n": 1000,
+    "seed": 42,
+    "note": "no fitting or selection on test"
+  },
+  "best_model_by_validation": {
+    "A_alerta_temprana": "random_forest",
+    "B_prediccion_intermedia": "xgboost",
+    "C_evaluacion_final": "xgboost"
+  },
+  "agreement_with_generator": [
+    {
+      "escenario": "A_alerta_temprana",
+      "modelo": "lineal_distancia_nominal",
+      "spearman_importancia": 1.0,
+      "top_modelo": "hum_stage1",
+      "top_generador": "hum_stage1",
+      "corr_local_media": 0.9708,
+      "corr_local_min": 0.9595,
+      "variable_peor": "temp_stage1",
+      "escala_media": 0.9199,
+      "cuota_generador_no_observada": 0.6736
+    },
+    {
+      "escenario": "A_alerta_temprana",
+      "modelo": "random_forest",
+      "spearman_importancia": 1.0,
+      "top_modelo": "hum_stage1",
+      "top_generador": "hum_stage1",
+      "corr_local_media": 0.9921,
+      "corr_local_min": 0.9822,
+      "variable_peor": "time_stage1",
+      "escala_media": 0.9449,
+      "cuota_generador_no_observada": 0.6736
+    },
+    {
+      "escenario": "B_prediccion_intermedia",
+      "modelo": "lineal_distancia_nominal",
+      "spearman_importancia": 0.9,
+      "top_modelo": "temp_stage2",
+      "top_generador": "temp_stage2",
+      "corr_local_media": 0.968,
+      "corr_local_min": 0.9595,
+      "variable_peor": "temp_stage1",
+      "escala_media": 0.9104,
+      "cuota_generador_no_observada": 0.4271
+    },
+    {
+      "escenario": "B_prediccion_intermedia",
+      "modelo": "random_forest",
+      "spearman_importancia": 1.0,
+      "top_modelo": "temp_stage2",
+      "top_generador": "temp_stage2",
+      "corr_local_media": 0.9861,
+      "corr_local_min": 0.9691,
+      "variable_peor": "time_stage1",
+      "escala_media": 0.8584,
+      "cuota_generador_no_observada": 0.4271
+    },
+    {
+      "escenario": "B_prediccion_intermedia",
+      "modelo": "xgboost",
+      "spearman_importancia": 1.0,
+      "top_modelo": "temp_stage2",
+      "top_generador": "temp_stage2",
+      "corr_local_media": 0.9972,
+      "corr_local_min": 0.9953,
+      "variable_peor": "time_stage1",
+      "escala_media": 0.9607,
+      "cuota_generador_no_observada": 0.4271
+    },
+    {
+      "escenario": "C_evaluacion_final",
+      "modelo": "random_forest",
+      "spearman_importancia": 1.0,
+      "top_modelo": "temp_stage3",
+      "top_generador": "temp_stage3",
+      "corr_local_media": 0.952,
+      "corr_local_min": 0.8835,
+      "variable_peor": "hum_stage2",
+      "escala_media": 0.6319,
+      "cuota_generador_no_observada": 0.0
+    },
+    {
+      "escenario": "C_evaluacion_final",
+      "modelo": "xgboost",
+      "spearman_importancia": 1.0,
+      "top_modelo": "temp_stage3",
+      "top_generador": "temp_stage3",
+      "corr_local_media": 0.9985,
+      "corr_local_min": 0.9972,
+      "variable_peor": "hum_stage2",
+      "escala_media": 0.9738,
+      "cuota_generador_no_observada": 0.0
+    }
+  ],
+  "interaction_share_C_xgboost": 0.0749,
+  "lowest_decile_decomposition": [
+    {
+      "decil": "D1",
+      "escenario": "A_alerta_temprana",
+      "modelo": "random_forest",
+      "residuo": 0.5581,
+      "brecha_del_modelo": 0.0011,
+      "etapas_no_observadas": 0.3905,
+      "ruido_irreducible": 0.1665
+    },
+    {
+      "decil": "D1",
+      "escenario": "B_prediccion_intermedia",
+      "modelo": "xgboost",
+      "residuo": 0.4645,
+      "brecha_del_modelo": 0.0019,
+      "etapas_no_observadas": 0.296,
+      "ruido_irreducible": 0.1665
+    },
+    {
+      "decil": "D1",
+      "escenario": "C_evaluacion_final",
+      "modelo": "xgboost",
+      "residuo": 0.1669,
+      "brecha_del_modelo": 0.0004,
+      "etapas_no_observadas": 0.0,
+      "ruido_irreducible": 0.1665
+    }
+  ]
+}

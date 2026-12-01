@@ -1,0 +1,22 @@
+par,media_abs_interaccion,par_del_generador
+temp_stage2 × temp_stage3,0.00586,True
+hum_stage1 × temp_stage3,0.00499,True
+temp_stage3 × hum_stage3,0.00477,True
+hum_stage1 × hum_stage3,0.0043,True
+temp_stage1 × temp_stage3,0.00281,True
+hum_stage1 × temp_stage2,0.00242,False
+temp_stage2 × hum_stage3,0.00235,False
+temp_stage1 × temp_stage2,0.00231,True
+hum_stage1 × hum_stage2,0.00165,False
+temp_stage1 × hum_stage1,0.00157,False
+temp_stage1 × hum_stage3,0.00149,False
+temp_stage2 × hum_stage2,0.00144,False
+time_stage1 × hum_stage1,0.00143,False
+time_stage1 × hum_stage3,0.00141,False
+time_stage1 × temp_stage3,0.00138,False
+time_stage1 × temp_stage1,0.00137,False
+hum_stage2 × temp_stage3,0.00135,False
+time_stage1 × hum_stage2,0.00123,False
+hum_stage2 × hum_stage3,0.00116,False
+temp_stage1 × hum_stage2,0.00115,False
+time_stage1 × temp_stage2,0.00109,False

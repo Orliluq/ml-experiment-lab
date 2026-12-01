@@ -1,0 +1,8 @@
+escenario,modelo,spearman_importancia,top_modelo,top_generador,corr_local_media,corr_local_min,variable_peor,escala_media,cuota_generador_no_observada
+A_alerta_temprana,lineal_distancia_nominal,1.0,hum_stage1,hum_stage1,0.9708,0.9595,temp_stage1,0.9199,0.6736
+A_alerta_temprana,random_forest,1.0,hum_stage1,hum_stage1,0.9921,0.9822,time_stage1,0.9449,0.6736
+B_prediccion_intermedia,lineal_distancia_nominal,0.9,temp_stage2,temp_stage2,0.968,0.9595,temp_stage1,0.9104,0.4271
+B_prediccion_intermedia,random_forest,1.0,temp_stage2,temp_stage2,0.9861,0.9691,time_stage1,0.8584,0.4271
+B_prediccion_intermedia,xgboost,1.0,temp_stage2,temp_stage2,0.9972,0.9953,time_stage1,0.9607,0.4271
+C_evaluacion_final,random_forest,1.0,temp_stage3,temp_stage3,0.952,0.8835,hum_stage2,0.6319,0.0
+C_evaluacion_final,xgboost,1.0,temp_stage3,temp_stage3,0.9985,0.9972,hum_stage2,0.9738,0.0

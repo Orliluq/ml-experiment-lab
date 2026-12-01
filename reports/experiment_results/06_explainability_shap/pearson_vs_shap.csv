@@ -1,0 +1,8 @@
+,peso_generador,pearson_crudo_train,pearson_distancia_train,media_abs_shap_generador,media_abs_shap_xgboost_C
+temp_stage3,0.1828,0.0002,-0.5194,0.1614,0.1584
+temp_stage2,0.1242,-0.0003,-0.3411,0.1101,0.106
+hum_stage1,0.1222,-0.0018,-0.342,0.1054,0.1038
+hum_stage3,0.1095,0.0005,-0.3089,0.0954,0.0943
+temp_stage1,0.0636,0.0001,-0.1706,0.0536,0.0518
+hum_stage2,0.0469,0.0006,-0.1169,0.0381,0.0366
+time_stage1,0.0567,-0.0014,-0.1116,0.0372,0.0352

@@ -8,6 +8,7 @@
 - **Variables muertas.** `time_stage2` y `time_stage3` son constantes; el término `H1 × t3` del generador no aporta variación.
 - **Forma funcional impuesta.** La U invertida alrededor del punto medio nominal es un supuesto del generador.
 - **Techo conocido.** El techo teórico por escenario (R² ≈ 0,17 / 0,31 / 0,71) existe porque se conoce la fórmula del generador. En un horno real no existe y no es evidencia de desempeño real.
+- **Explicabilidad (Notebook 06).** SHAP explica las predicciones del modelo; no recupera los pesos del generador ni implica causalidad. La comparación con el Shapley del generador solo es posible porque los datos son sintéticos.
 - **Fuga.** Los 9 criterios de calidad definen el objetivo y no pueden usarse como entradas.
 
 ## USDA
