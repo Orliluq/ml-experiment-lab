@@ -11,6 +11,7 @@
 - **Fuga.** Los 9 criterios de calidad definen el objetivo y no pueden usarse como entradas.
 
 ## USDA
+- **Estado:** fuente secundaria documentada, **no utilizable por ahora**. No se inventan correspondencias imagen↔etiqueta; solo se reconsidera si los autores publican el mapeo.
 - **Sin correspondencia imagen↔etiqueta** en los archivos publicados (82 archivos con 8 nombres distintos y sin carpetas).
 - **Muestra mínima:** 2–5 imágenes por clase; 5 pares de imágenes idénticas.
 - **Post-horneado:** no sirve para anticipar el resultado del ciclo.

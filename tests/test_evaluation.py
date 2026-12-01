@@ -4,6 +4,7 @@ import pytest
 
 from src.evaluation import metrics, splits
 from src.features import generator_truth as gt
+from src.features import process_features
 
 
 def test_splits_are_reproducible_disjoint_and_sized():
@@ -60,3 +61,20 @@ def test_bayes_expected_score_accounts_for_clipping_and_unknown_stages():
     partial = gt.bayes_expected_score(cycle, 2, pool, n_draws=4000, seed=0)
     assert np.all(partial < full)
     assert 0.03 < gt.irreducible_variance() < 0.05
+
+
+def test_fixed_subsample_is_reproducible_and_inside_split():
+    labels = splits.make_splits(1000, seed=42)
+    a = splits.fixed_subsample(labels, "val", 50, seed=42)
+    assert (a == splits.fixed_subsample(labels, "val", 50, seed=42)).all()
+    assert len(set(a)) == 50 and (labels[a] == "val").all()
+
+
+def test_nominal_distance_is_zero_at_midpoint_and_one_at_edge():
+    frame = pd.DataFrame({"temp_stage1": [115.0, 120.0, 105.0], "hum_stage3": [15.0, 16.0, 14.0]})
+    d = process_features.nominal_distance(frame, ["temp_stage1", "hum_stage3"])
+    assert list(d.columns) == ["dist_temp_stage1", "dist_hum_stage3"]
+    assert d["dist_temp_stage1"].tolist() == [0.0, 1.0, 2.0]
+    assert d["dist_hum_stage3"].tolist() == [0.0, 1.0, 1.0]
+    with pytest.raises(ValueError):
+        process_features.nominal_distance(pd.DataFrame({"time_stage2": [3.0]}), ["time_stage2"])

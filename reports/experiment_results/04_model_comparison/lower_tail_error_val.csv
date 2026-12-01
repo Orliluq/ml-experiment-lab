@@ -1,0 +1,16 @@
+escenario,modelo,MAE_cola_inferior,sesgo_cola_inferior
+A_alerta_temprana,media_train,0.6831,0.6831
+A_alerta_temprana,lineal_crudo,0.6831,0.6831
+A_alerta_temprana,lineal_distancia_nominal,0.574,0.5735
+A_alerta_temprana,random_forest,0.5719,0.5719
+A_alerta_temprana,xgboost,0.5711,0.571
+B_prediccion_intermedia,media_train,0.6831,0.6831
+B_prediccion_intermedia,lineal_crudo,0.6831,0.6831
+B_prediccion_intermedia,lineal_distancia_nominal,0.4871,0.4812
+B_prediccion_intermedia,random_forest,0.4863,0.4852
+B_prediccion_intermedia,xgboost,0.4788,0.4764
+C_evaluacion_final,media_train,0.6831,0.6831
+C_evaluacion_final,lineal_crudo,0.6831,0.6831
+C_evaluacion_final,lineal_distancia_nominal,0.2435,0.1889
+C_evaluacion_final,random_forest,0.2593,0.2442
+C_evaluacion_final,xgboost,0.2081,0.1737

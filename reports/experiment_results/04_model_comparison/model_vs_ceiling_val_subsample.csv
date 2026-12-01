@@ -1,0 +1,16 @@
+escenario,modelo,R2,RMSE,R2_techo,RMSE_techo,fraccion_del_techo,brecha_RMSE
+A_alerta_temprana,media_train,-0.0,0.3642,0.1663,0.3326,-0.0,0.0317
+A_alerta_temprana,lineal_crudo,0.0,0.3642,0.1663,0.3326,0.0001,0.0316
+A_alerta_temprana,lineal_distancia_nominal,0.1588,0.334,0.1663,0.3326,0.9551,0.0015
+A_alerta_temprana,random_forest,0.167,0.3324,0.1663,0.3326,1.0044,-0.0001
+A_alerta_temprana,xgboost,0.1693,0.332,0.1663,0.3326,1.0181,-0.0006
+B_prediccion_intermedia,media_train,-0.0,0.3642,0.3129,0.3019,-0.0,0.0623
+B_prediccion_intermedia,lineal_crudo,0.0,0.3642,0.3129,0.3019,0.0,0.0623
+B_prediccion_intermedia,lineal_distancia_nominal,0.2913,0.3066,0.3129,0.3019,0.931,0.0047
+B_prediccion_intermedia,random_forest,0.3073,0.3031,0.3129,0.3019,0.9821,0.0012
+B_prediccion_intermedia,xgboost,0.3143,0.3016,0.3129,0.3019,1.0046,-0.0003
+C_evaluacion_final,media_train,-0.0,0.3642,0.7098,0.1962,-0.0,0.168
+C_evaluacion_final,lineal_crudo,0.0,0.3642,0.7098,0.1962,0.0,0.168
+C_evaluacion_final,lineal_distancia_nominal,0.6572,0.2133,0.7098,0.1962,0.9259,0.017
+C_evaluacion_final,random_forest,0.66,0.2124,0.7098,0.1962,0.9299,0.0161
+C_evaluacion_final,xgboost,0.7084,0.1967,0.7098,0.1962,0.998,0.0005
