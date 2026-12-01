@@ -10,9 +10,9 @@
     "C_evaluacion_final|xgboost": "max_depth=4, n_estimators=683"
   },
   "xgboost_vs_rf_rmse_improvement_pct": {
-    "A_alerta_temprana": 0.07502,
-    "B_prediccion_intermedia": 0.46943,
-    "C_evaluacion_final": 7.26326
+    "A_alerta_temprana": 0.0607,
+    "B_prediccion_intermedia": 0.47046,
+    "C_evaluacion_final": 7.34184
   },
   "val_metrics": {
     "A_alerta_temprana": {
