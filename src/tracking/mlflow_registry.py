@@ -19,6 +19,7 @@ from src.models import candidates
 
 LOGGED_BY = "src.tracking.mlflow_registry"
 EXPERIMENT_PREFIX = "bakepro-sim"
+BASELINE_MODEL = "media_train"  # predicts the train mean: uses no input variables
 DATA_NATURE = "synthetic: methodology benchmark, not evidence for a real oven"
 MOMENT = {
     "A_alerta_temprana": "fin de etapa 1 · alerta temprana limitada",
@@ -79,6 +80,8 @@ def config_key(scenario: str, model: str, hyperparameters: str | float | None) -
 
 def _model_params(scenario: str, model: str, hyperparameters, features: list[str]) -> dict[str, str]:
     hp = config_key(scenario, model, hyperparameters).split("|")[2]
+    if model == BASELINE_MODEL:
+        features = []
     params = {
         "escenario": scenario,
         "momento": MOMENT[scenario],
