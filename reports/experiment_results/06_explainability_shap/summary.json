@@ -98,7 +98,7 @@
       "cuota_generador_no_observada": 0.0
     }
   ],
-  "interaction_share_C_xgboost": 0.0749,
+  "interaction_offdiagonal_share_C_xgboost": 0.0749,
   "lowest_decile_decomposition": [
     {
       "decil": "D1",
