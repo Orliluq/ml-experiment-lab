@@ -1,0 +1,49 @@
+STAGE B3 — STRUCTURAL CORRECTION + PAIRED N=100
+====================================================================================
+
+N = 100
+seed = 42
+cycle = 39.0 min
+dt = 5.0 s
+DU_MAX = 1.0
+scenario source = regenerated from frozen B1 seed=42
+
+STRUCTURAL CORRECTION:
+Base Hybrid: clip(u_MLP + dU_F, 0, 1)
+Constraint layer:
+  T > T_high(stage) => heater = 0
+  H > H_high(stage) => humidifier = 0
+
+No changes were made to:
+  MLP model/scaler
+  27-rule Mamdani baseline
+  Fuzzy-PD rule table
+  PI parameters
+  plant model
+  paired scenarios
+  disturbance model
+  seed
+  success criterion
+  terminal MSE definition
+  threshold-crossing definition
+
+HYBRID+CONSTRAINT RESULT:
+success = 100/100
+T terminal MSE median = 60.493738
+H terminal MSE median = 0.023362
+bad heat command above T-high = 0.000000%
+bad humidifier command above H-high = 0.000000%
+humidity constraint active = 26.045340%
+
+REPRODUCIBILITY:
+B1 script SHA256 = 042259001fb2f52c9fa4e54a9a53ee25cf9195433bac18d76a04a5a7b6285b04
+core SHA256 = 59b9bd8b06323606e91a76f14e3e6c1118f6e0059460d6538e835999004040ba
+model SHA256 = dc3c90516729f9fdd95ffc950a3449f2a4613f24bdf2477a650c5219dd8fc90e
+scaler SHA256 = c68b0231cdb0e292a6d4d51c833a08cbcdf06d810e6a3ebab1d92be63829e696
+
+DECISION RULE:
+The corrected Hybrid can be frozen for publication only if:
+  1) joint success remains acceptable in the new N=100 run;
+  2) bad heat command above T-high = 0%;
+  3) bad humidifier command above H-high = 0%;
+  4) no new methodological inconsistency is introduced.

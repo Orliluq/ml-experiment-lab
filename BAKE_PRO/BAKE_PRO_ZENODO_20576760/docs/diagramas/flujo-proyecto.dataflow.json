@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Del TP 327 a una demostración de IA para horneado",
+    "output": "docs/diagramas/flujo-proyecto.html",
+    "quality_profile": "showcase",
+    "viewBox": [1380, 900],
+    "views": [
+      {
+        "id": "origen-tp",
+        "label": "Origen en TP 327",
+        "focus": ["tp327", "inquietud", "horneado"],
+        "note": "La mirada de sistemas inspira la pregunta, no valida el modelo."
+      },
+      {
+        "id": "flujo-sintetico",
+        "label": "Flujo sintético",
+        "focus": ["horneado", "senal-temprana", "calidad-sintetica", "modelo-ia"],
+        "note": "Las entradas llegan antes de etapa 3; la calidad es una etiqueta simulada."
+      },
+      {
+        "id": "ia-y-limites",
+        "label": "IA y límites",
+        "focus": ["modelo-ia", "evaluacion", "demo", "persona", "validacion-real"],
+        "note": "La IA estima para apoyar una revisión; no controla el horno."
+      }
+    ]
+  },
+  "stages": [
+    { "label": "Motivación académica" },
+    { "label": "Sistema delimitado" },
+    { "label": "Datos sintéticos" },
+    { "label": "IA y evaluación" },
+    { "label": "Demostración y alcance" }
+  ],
+  "nodes": [
+    {
+      "id": "tp327",
+      "type": "external",
+      "label": "TP 327",
+      "stage": 0,
+      "row": 0,
+      "tag": "contexto"
+    },
+    {
+      "id": "inquietud",
+      "type": "external",
+      "label": "¿Anticipar calidad?",
+      "stage": 0,
+      "row": 2,
+      "tag": "motivación"
+    },
+    {
+      "id": "horneado",
+      "type": "backend",
+      "label": "Horneado",
+      "stage": 1,
+      "row": 1,
+      "tag": "transformación"
+    },
+    {
+      "id": "senal-temprana",
+      "type": "database",
+      "label": "Señales tempranas",
+      "stage": 2,
+      "row": 0,
+      "tag": "solo sintéticas"
+    },
+    {
+      "id": "calidad-sintetica",
+      "type": "database",
+      "label": "Índice de calidad",
+      "stage": 2,
+      "row": 2,
+      "tag": "solo sintético"
+    },
+    {
+      "id": "modelo-ia",
+      "type": "backend",
+      "label": "Modelo de regresión",
+      "sublabel": "Estima antes de etapa 3",
+      "stage": 3,
+      "row": 1,
+      "tag": "MLP 32–16"
+    },
+    {
+      "id": "evaluacion",
+      "type": "database",
+      "label": "Errores",
+      "sublabel": "Prueba y sesgo",
+      "stage": 3,
+      "row": 3,
+      "tag": "R² = 0,288"
+    },
+    {
+      "id": "demo",
+      "type": "frontend",
+      "label": "Demo interactiva",
+      "sublabel": "Streamlit local",
+      "stage": 4,
+      "row": 0,
+      "tag": "sin AWS"
+    },
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona supervisora",
+      "sublabel": "Revisión humana",
+      "stage": 4,
+      "row": 2,
+      "tag": "decisión humana"
+    },
+    {
+      "id": "validacion-real",
+      "type": "external",
+      "label": "Validación futura",
+      "sublabel": "Datos reales emparejados",
+      "stage": 4,
+      "row": 4,
+      "tag": "pendiente"
+    }
+  ],
+  "flows": [
+    {
+      "id": "tp-inspira",
+      "from": "tp327",
+      "to": "inquietud",
+      "label": "transformación + retroalimentación",
+      "labelAt": [100, 200],
+      "variant": "emphasis"
+    },
+    {
+      "id": "pregunta-delimita",
+      "from": "inquietud",
+      "to": "horneado",
+      "label": "delimita el horneado"
+    },
+    {
+      "id": "genera-senales",
+      "from": "horneado",
+      "to": "senal-temprana",
+      "label": "etapas 1 y 2"
+    },
+    {
+      "id": "genera-objetivo",
+      "from": "horneado",
+      "to": "calidad-sintetica",
+      "label": "calidad final simulada"
+    },
+    {
+      "id": "senal-a-modelo",
+      "from": "senal-temprana",
+      "to": "modelo-ia",
+      "label": "5 entradas previas a etapa 3",
+      "variant": "emphasis"
+    },
+    {
+      "id": "etiqueta-entrenamiento",
+      "from": "calidad-sintetica",
+      "to": "modelo-ia",
+      "label": "etiqueta de entrenamiento",
+      "variant": "dashed"
+    },
+    {
+      "id": "mide-errores",
+      "from": "modelo-ia",
+      "to": "evaluacion",
+      "label": "prueba + análisis de sesgo",
+      "labelAt": [745, 350]
+    },
+    {
+      "id": "prediccion-demo",
+      "from": "modelo-ia",
+      "to": "demo",
+      "label": "estimación de calidad",
+      "labelDx": -70,
+      "variant": "emphasis"
+    },
+    {
+      "id": "limites-demo",
+      "from": "evaluacion",
+      "to": "demo",
+      "label": "R² y sesgo en extremos"
+    },
+    {
+      "id": "apoya-supervision",
+      "from": "demo",
+      "to": "persona",
+      "label": "apoya interpretación humana",
+      "labelAt": [960, 200]
+    },
+    {
+      "id": "falta-validacion",
+      "from": "persona",
+      "to": "validacion-real",
+      "label": "requeriría evidencia real",
+      "labelAt": [960, 428],
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Del TP al problema",
+      "items": [
+        "El TP 327 aporta la mirada de transformación y retroalimentación del sistema.",
+        "La pregunta tecnológica es si señales previas ayudan a estimar la calidad final.",
+        "El proyecto modela solo el horneado; no reproduce la línea completa de panificación."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Dónde puede ayudar la IA",
+      "items": [
+        "La regresión estima un índice a partir de señales sintéticas de las etapas 1 y 2.",
+        "La evaluación revela error, sesgo y límites antes de interpretar una predicción.",
+        "La demo informa a una persona; el modelo no acciona el horno ni decide conformidad."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Límite de evidencia",
+      "items": [
+        "Datos y etiquetas sintéticos: R² de prueba 0,288 en la alerta temprana.",
+        "Hay sobreestimación en el extremo de menor calidad y subestimación en el mayor.",
+        "La aplicación industrial exigiría datos reales emparejados y validación experta."
+      ]
+    }
+  ]
+}

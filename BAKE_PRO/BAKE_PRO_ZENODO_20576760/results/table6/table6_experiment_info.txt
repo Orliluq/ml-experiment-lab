@@ -1,0 +1,61 @@
+TABLE 6 — FINAL EXPERIMENT INFORMATION
+========================================================================
+
+Dataset: quality_dataset_1009999.csv
+Dataset rows: 1,009,999
+Dataset columns: 19
+
+Input features:
+- time_stage1
+- temp_stage1
+- hum_stage1
+- time_stage2
+- temp_stage2
+- hum_stage2
+- time_stage3
+- temp_stage3
+- hum_stage3
+
+Target: integral_quality_score
+
+Excluded quality-component columns:
+- appearance
+- shape
+- crust_color
+- crumb_color
+- crumb_texture
+- porosity
+- aroma
+- taste
+- crust_thickness
+
+Random state: 42
+Train/test split: 80%/20%
+Training pool: 807,999
+Test set: 202,000
+
+EXPERIMENT A — FAIR BENCHMARK
+--------------------------------------------------
+Shared training subset: 20,000
+Models:
+- Linear Regression
+- Decision Tree
+- SVR
+- Gradient Boosting
+- MLP (32,16)
+
+All five models were trained using exactly the same observations.
+All five models were evaluated on exactly the same held-out test set.
+
+EXPERIMENT B — SCALABILITY BENCHMARK
+--------------------------------------------------
+Shared training subset: 200,000
+Models:
+- Gradient Boosting
+- MLP (32,16)
+
+Both models were trained using exactly the same 200,000 observations.
+Both models were evaluated on the same held-out test set.
+
+Target leakage check: PASSED
+No organoleptic component was included among the model inputs.

@@ -1,0 +1,33 @@
+{
+  "experiment": "synthetic_early_quality_prediction",
+  "model_version": "1.0.0",
+  "synthetic_data": true,
+  "dataset": "quality_dataset_1009999.csv",
+  "dataset_rows": 1009999,
+  "prediction_cutoff": "before_stage_3",
+  "features": [
+    "time_stage1",
+    "temp_stage1",
+    "hum_stage1",
+    "temp_stage2",
+    "hum_stage2"
+  ],
+  "target": "integral_quality_score",
+  "random_state": 42,
+  "train_samples": 20000,
+  "test_samples": 202000,
+  "validation_MAE_by_model": {
+    "Mean baseline": 0.29120683005739034,
+    "Linear Regression": 0.291488974375064,
+    "MLP (32,16)": 0.25046312341918475
+  },
+  "selected_model": "MLP (32,16)",
+  "selected_model_test_metrics": {
+    "MAE": 0.24507669931790127,
+    "RMSE": 0.30611341767659433,
+    "R2": 0.28778062024791307
+  },
+  "permutation_importance_sample_size": 5000,
+  "permutation_importance_repeats": 5,
+  "scikit_learn_version": "1.9.1"
+}
