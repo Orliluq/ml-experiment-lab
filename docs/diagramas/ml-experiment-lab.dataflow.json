@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Del dato al aprendizaje: el mapa de ML Experiment Lab",
+    "output": "docs/diagramas/ml-experiment-lab.dataflow.html",
+    "quality_profile": "showcase",
+    "viewBox": [1080, 600],
+    "views": [
+      {
+        "id": "auditoria",
+        "label": "Auditoría primero",
+        "focus": ["fuentes", "auditoria", "hallazgos"],
+        "note": "Las fuentes públicas se auditan; ninguna se fuerza como etiqueta de calidad."
+      },
+      {
+        "id": "experimento",
+        "label": "Experimento sintético",
+        "focus": ["generador", "calidad-sintetica", "modelos", "evaluacion"],
+        "note": "El predictor usa señales simuladas de etapas 1 y 2 para estimar una etiqueta simulada."
+      },
+      {
+        "id": "demos-limites",
+        "label": "Demos y límites",
+        "focus": ["resultados", "demos", "revision-humana"],
+        "note": "Las demos son independientes del pipeline y no accionan un horno."
+      }
+    ]
+  },
+  "stages": [
+    { "label": "Fuentes y pregunta" },
+    { "label": "Auditoría y criterio" },
+    { "label": "Simulación reproducible" },
+    { "label": "Modelado y evaluación" },
+    { "label": "Resultados y demos" }
+  ],
+  "nodes": [
+    {
+      "id": "fuentes",
+      "type": "external",
+      "label": "Fuentes públicas",
+      "sublabel": "ACS-Bakery + USDA",
+      "stage": 0,
+      "row": 0,
+      "tag": "por auditar"
+    },
+    {
+      "id": "auditoria",
+      "type": "backend",
+      "label": "Auditoría",
+      "sublabel": "calidad + fuga",
+      "stage": 1,
+      "row": 0,
+      "tag": "primero validar"
+    },
+    {
+      "id": "hallazgos",
+      "type": "database",
+      "label": "Decisión de uso",
+      "sublabel": "no hay target utilizable",
+      "stage": 2,
+      "row": 0,
+      "tag": "no entrenar"
+    },
+    {
+      "id": "generador",
+      "type": "backend",
+      "label": "Generador",
+      "sublabel": "reglas documentadas",
+      "stage": 0,
+      "row": 2,
+      "tag": "semilla 42"
+    },
+    {
+      "id": "calidad-sintetica",
+      "type": "database",
+      "label": "Dataset sintético",
+      "sublabel": "5 entradas + target",
+      "stage": 1,
+      "row": 2,
+      "tag": "semilla 42"
+    },
+    {
+      "id": "modelos",
+      "type": "backend",
+      "label": "Modelos ML",
+      "sublabel": "baseline + candidatos",
+      "stage": 2,
+      "row": 2,
+      "tag": "regresión"
+    },
+    {
+      "id": "evaluacion",
+      "type": "backend",
+      "label": "Evaluación",
+      "sublabel": "errores + SHAP",
+      "stage": 3,
+      "row": 2,
+      "tag": "MAE · RMSE · R²"
+    },
+    {
+      "id": "resultados",
+      "type": "database",
+      "label": "Resultados",
+      "sublabel": "notebooks + MLflow",
+      "stage": 4,
+      "row": 2,
+      "tag": "reproducibles"
+    },
+    {
+      "id": "demos",
+      "type": "frontend",
+      "label": "Demos BAKE-PRO",
+      "sublabel": "apps Streamlit",
+      "stage": 4,
+      "row": 0,
+      "tag": "independientes"
+    },
+    {
+      "id": "revision-humana",
+      "type": "external",
+      "label": "Revisión humana",
+      "sublabel": "sin operar el horno",
+      "stage": 4,
+      "row": 1,
+      "tag": "no controla el horno"
+    }
+  ],
+  "flows": [
+    {
+      "id": "acs-auditoria",
+      "from": "fuentes",
+      "to": "auditoria",
+      "label": "revisar fuentes"
+    },
+    {
+      "id": "generador-dataset",
+      "from": "generador",
+      "to": "calidad-sintetica",
+      "label": "crear datos"
+    },
+    {
+      "id": "dataset-modelo",
+      "from": "calidad-sintetica",
+      "to": "modelos",
+      "label": "entrenar"
+    },
+    {
+      "id": "modelo-evaluacion",
+      "from": "modelos",
+      "to": "evaluacion",
+      "label": "prueba"
+    },
+    {
+      "id": "evaluacion-resultados",
+      "from": "evaluacion",
+      "to": "resultados",
+      "label": "métricas + SHAP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "demo-revision",
+      "from": "demos",
+      "to": "revision-humana",
+      "label": "visualizar para interpretar",
+      "labelDy": 24
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primero, evidencia",
+      "items": [
+        "ACS-Bakery no tiene calidad emparejada; las etiquetas USDA no se pueden enlazar.",
+        "Si falta un target válido, la fuente no se usa para entrenar."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Después, experimento",
+      "items": [
+        "Cinco entradas y el target se generan con supuestos sintéticos documentados.",
+        "Las métricas describen el simulador, no una panadería real."
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Demos, no automatización",
+      "items": [
+        "Las apps Streamlit de BAKE-PRO son independientes del pipeline principal.",
+        "No se conecta a sensores ni acciona PLC, SCADA o actuadores."
+      ]
+    }
+  ]
+}

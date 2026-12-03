@@ -291,10 +291,14 @@ if not missing:
         import stage_B3_N100_supervisory as b3
 
         # Hard scientific freeze checks.
-        assert abs(float(b1.TOTAL_TIME_MIN) - 39.0) < 1e-12, "Cycle must be 39 min"
-        assert abs(float(b1.DU_MAX) - 1.0) < 1e-12, "DU_MAX must be 1.0"
-        assert abs(float(b1.DT_SEC) - 5.0) < 1e-12, "Control interval must be 5 s"
-        assert hasattr(b3, "HybridControllerSupervised"), "Final Hybrid+Constraint class missing"
+        if not abs(float(b1.TOTAL_TIME_MIN) - 39.0) < 1e-12:
+            raise RuntimeError("Cycle must be 39 min")
+        if not abs(float(b1.DU_MAX) - 1.0) < 1e-12:
+            raise RuntimeError("DU_MAX must be 1.0")
+        if not abs(float(b1.DT_SEC) - 5.0) < 1e-12:
+            raise RuntimeError("Control interval must be 5 s")
+        if not hasattr(b3, "HybridControllerSupervised"):
+            raise RuntimeError("Final Hybrid+Constraint class missing")
 
         IMPORT_OK = True
     except Exception as exc:
@@ -1183,7 +1187,8 @@ with tabs[2]:
             icon=":material/science:",
         ):
             with st.spinner("Ejecutando el benchmark supervisado B3 N=100..."):
-                proc = subprocess.run(
+                # The executable and script path are fixed by the app, not user input.
+                proc = subprocess.run(  # noqa: S603
                     [sys.executable, str(B3_PATH)],
                     cwd=str(ROOT),
                     capture_output=True,
@@ -1419,7 +1424,7 @@ st.markdown(
     (
         '<footer class="app-footer">'
         '<span>Desarrollado por <strong>Orli Dun</strong></span>'
-        f'<span>© {date.today().year} Orli Dun · Licencia MIT</span>'
+        f'<span>© {date.today().year} Code with heart — Create with soul · Licencia MIT</span>'
         "</footer>"
     ),
     unsafe_allow_html=True,
